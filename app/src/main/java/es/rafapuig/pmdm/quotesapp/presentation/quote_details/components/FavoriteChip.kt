@@ -7,6 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import es.rafapuig.pmdm.quotesapp.R
@@ -18,10 +19,12 @@ fun FavoriteChip(
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {}
 ) {
+    val labelText = stringResource(R.string.favorites)
+
     SuggestionChip(
         modifier = modifier,
         onClick = onClick,
-        label = { Text("Favoritos") },
+        label = { Text(labelText) },
         icon = {
 
             val favoriteIcon =
@@ -31,20 +34,19 @@ fun FavoriteChip(
 
             Icon(
                 painter = painterResource(favoriteIcon),
-                contentDescription = null,
-                
+                contentDescription = labelText
             )
         }
     )
 }
 
 @PreviewLightDark
-@Preview
+@Preview(locale = "es")
 @Composable
 private fun FavoriteChipPreview() {
     QuotesAppTheme {
         Surface {
-            FavoriteChip(isFavorite = false)
+            FavoriteChip(isFavorite = true)
         }
     }
 }

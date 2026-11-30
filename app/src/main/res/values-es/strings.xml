@@ -5,5 +5,7 @@
     <string name="developed_by">Desarrollado por %s</string>
     <string name="app_version">Versión %s</string>
     <string name="about">Acerca de ...</string>
+    <string name="favorites">Favoritos</string>
+    <string name="share">Compartir</string>
 
 </resources>
